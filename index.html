@@ -1,0 +1,912 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>AI Productivity • Less Stress (HR Admin Leadership)</title>
+
+  <style>
+    :root{
+      --bg0:#070A12;
+      --bg1:#0B1020;
+      --card: rgba(255,255,255,.06);
+      --line: rgba(255,255,255,.10);
+      --txt: rgba(255,255,255,.88);
+      --muted: rgba(255,255,255,.66);
+      --muted2: rgba(255,255,255,.50);
+      --a1: #7C5CFF;
+      --a2: #2EE6A6;
+      --shadow: 0 22px 55px rgba(0,0,0,.42);
+      --radius: 22px;
+    }
+
+    *{ box-sizing:border-box; }
+    html,body{ height:100%; }
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+      color:var(--txt);
+      background:
+        radial-gradient(900px 600px at 20% 8%, rgba(124,92,255,.35), transparent 60%),
+        radial-gradient(900px 700px at 85% 18%, rgba(46,230,166,.20), transparent 60%),
+        radial-gradient(900px 700px at 60% 90%, rgba(124,92,255,.18), transparent 60%),
+        linear-gradient(180deg, var(--bg0), var(--bg1));
+      overflow-x:hidden;
+    }
+
+    a{ color:rgba(255,255,255,.88); }
+    a:hover{ color:white; }
+
+    .wrap{ max-width:1160px; margin:0 auto; padding:26px 18px 56px; }
+
+    /* Top bar */
+    .topbar{
+      display:flex; align-items:center; justify-content:space-between;
+      gap:14px;
+      padding:14px 14px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.04);
+      border-radius: 999px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 18px 44px rgba(0,0,0,.24);
+      position: sticky; top:14px; z-index:30;
+    }
+    .brand{
+      display:flex; align-items:center; gap:10px;
+      padding:6px 10px;
+      border-radius: 999px;
+    }
+    .logo{
+      width:34px; height:34px; border-radius:12px;
+      background: linear-gradient(135deg, rgba(124,92,255,.9), rgba(46,230,166,.6));
+      display:grid; place-items:center;
+      box-shadow: 0 14px 34px rgba(0,0,0,.35);
+      border:1px solid rgba(255,255,255,.15);
+    }
+    .logo svg{ opacity:.95; }
+    .brand h1{
+      font-size:14px; letter-spacing:.2px; margin:0;
+      color:rgba(255,255,255,.92);
+      font-weight:650;
+    }
+    .brand small{ display:block; color:var(--muted2); font-weight:520; }
+
+    .nav{
+      display:flex; gap:12px; align-items:center; flex-wrap:wrap;
+      justify-content:center;
+    }
+    .nav a{
+      text-decoration:none;
+      font-size:13px;
+      padding:8px 10px;
+      border-radius: 999px;
+      color:var(--muted);
+      border:1px solid transparent;
+    }
+    .nav a:hover{
+      border-color: rgba(255,255,255,.12);
+      background: rgba(255,255,255,.04);
+      color:rgba(255,255,255,.88);
+    }
+
+    .actions{ display:flex; gap:10px; align-items:center; flex-wrap:wrap; justify-content:flex-end; }
+    .pill{
+      font-size:12px;
+      padding:7px 10px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.04);
+      color:rgba(255,255,255,.82);
+    }
+    .btn{
+      cursor:pointer;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.05);
+      color:rgba(255,255,255,.9);
+      padding:9px 12px;
+      border-radius:999px;
+      font-size:13px;
+      transition: transform .15s ease, background .15s ease;
+      user-select:none;
+    }
+    .btn:hover{ background: rgba(255,255,255,.08); transform: translateY(-1px); }
+    .btn.primary{
+      border-color: rgba(124,92,255,.38);
+      background: linear-gradient(135deg, rgba(124,92,255,.65), rgba(46,230,166,.22));
+    }
+
+    /* Layout */
+    .grid{
+      margin-top:18px;
+      display:grid;
+      grid-template-columns: 1.2fr .9fr;
+      gap:16px;
+      align-items:start;
+    }
+    @media (max-width: 980px){
+      .grid{ grid-template-columns: 1fr; }
+      .actions{ justify-content:flex-start; }
+    }
+
+    .card{
+      border:1px solid var(--line);
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(14px);
+      overflow:hidden;
+    }
+    .cardInner{ padding:18px; }
+
+    .kicker{
+      font-size:12px;
+      color:rgba(255,255,255,.72);
+      letter-spacing:.25px;
+      display:flex; align-items:center; gap:8px;
+      margin:0 0 10px;
+    }
+    .dot{
+      width:9px; height:9px; border-radius:99px;
+      background: linear-gradient(135deg, var(--a1), var(--a2));
+      box-shadow: 0 0 18px rgba(124,92,255,.55);
+    }
+
+    .heroTitle{
+      margin:0;
+      font-size:44px;
+      line-height:1.05;
+      letter-spacing:-.9px;
+    }
+    .heroTitle .accent{
+      background: linear-gradient(135deg, rgba(124,92,255,1), rgba(46,230,166,1));
+      -webkit-background-clip:text;
+      background-clip:text;
+      color:transparent;
+    }
+    @media(max-width:520px){
+      .heroTitle{ font-size:34px; }
+    }
+
+    .lead{
+      margin:12px 0 14px;
+      color:rgba(255,255,255,.70);
+      font-size:14.5px;
+      line-height:1.55;
+      max-width: 70ch;
+    }
+
+    .chips{
+      display:flex; gap:10px; flex-wrap:wrap;
+      margin-top:12px;
+    }
+    .chip{
+      display:flex; align-items:center; gap:8px;
+      padding:10px 12px;
+      border-radius: 14px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(10,12,20,.25);
+      font-size:13px;
+      color:rgba(255,255,255,.86);
+      min-width: 180px;
+    }
+    .chip span{ color:rgba(255,255,255,.68); font-size:12px; display:block; }
+    .chip b{ font-weight:650; }
+
+    /* Animated hero viz */
+    .heroViz{
+      margin-top: 16px;
+      padding: 14px 14px 18px;
+      border-radius: 20px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.03);
+      position: relative;
+      overflow:hidden;
+    }
+
+    .vizLine{
+      position:absolute;
+      left:18px; right:18px;
+      top:52%;
+      height:2px;
+      background: linear-gradient(90deg, rgba(124,92,255,.0), rgba(124,92,255,.65), rgba(46,230,166,.55), rgba(46,230,166,0));
+      opacity:.9;
+      animation: lineMove 2.8s ease-in-out infinite;
+    }
+    @keyframes lineMove{
+      0%{ transform: translateX(-8%); opacity:.55; }
+      50%{ transform: translateX(8%); opacity:1; }
+      100%{ transform: translateX(-8%); opacity:.55; }
+    }
+
+    .vizCards{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:10px;
+      position:relative;
+      z-index:1;
+    }
+    @media (max-width: 980px){
+      .vizCards{ grid-template-columns: 1fr; }
+      .vizLine{ display:none; }
+    }
+
+    .vizCard{
+      display:flex;
+      gap:10px;
+      align-items:center;
+      padding:12px 12px;
+      border-radius: 18px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(10,12,20,.35);
+      backdrop-filter: blur(10px);
+      animation: floaty 3.2s ease-in-out infinite;
+    }
+    .vizCard b{ font-size:13px; }
+    .vSub{ font-size:12.5px; color: rgba(255,255,255,.68); margin-top:2px; }
+    .vIcon{
+      width:40px; height:40px;
+      border-radius: 14px;
+      display:grid; place-items:center;
+      border:1px solid rgba(255,255,255,.12);
+      background: linear-gradient(135deg, rgba(124,92,255,.25), rgba(46,230,166,.12));
+      box-shadow: 0 14px 30px rgba(0,0,0,.28);
+      flex:0 0 auto;
+      font-size:18px;
+    }
+    @keyframes floaty{
+      0%{ transform: translateY(0px); }
+      50%{ transform: translateY(-4px); }
+      100%{ transform: translateY(0px); }
+    }
+    .c1{ animation-delay: 0s; }
+    .c2{ animation-delay: .35s; }
+    .c3{ animation-delay: .7s; }
+
+    .vizGlow{
+      position:absolute; inset:-80px -120px auto auto;
+      width:260px; height:260px;
+      background: radial-gradient(circle at 30% 30%, rgba(124,92,255,.22), transparent 65%);
+      transform: rotate(12deg);
+      pointer-events:none;
+    }
+
+    /* Right hero media */
+    .mediaCard{ padding:14px; }
+    .frame{
+      border-radius: 18px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(10,12,20,.25);
+      padding:12px;
+      overflow:hidden;
+    }
+    .avatarImg{
+      width:100%;
+      height:auto;
+      display:block;
+      border-radius: 16px;
+      border:1px solid rgba(255,255,255,.10);
+    }
+    .tagRow{
+      display:flex; gap:10px; flex-wrap:wrap;
+      margin-top:12px;
+    }
+    .tag{
+      font-size:12px;
+      color:rgba(255,255,255,.80);
+      padding:7px 10px;
+      border-radius: 999px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.04);
+    }
+
+    /* Sections */
+    section{ margin-top:16px; }
+    .secTitle{ font-size:16px; margin:0 0 8px; letter-spacing:-.2px; }
+    .secSub{ margin:0 0 12px; color:var(--muted); font-size:13.5px; line-height:1.5; }
+
+    /* Use cases */
+    .cases{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:10px;
+    }
+    @media(max-width:980px){ .cases{ grid-template-columns: 1fr; } }
+
+    .case{
+      border:1px solid rgba(255,255,255,.10);
+      border-radius: 18px;
+      background: rgba(10,12,20,.28);
+      padding:12px;
+      position:relative;
+      overflow:hidden;
+    }
+    .case::after{
+      content:"";
+      position:absolute; inset:-40px -60px auto auto;
+      width:200px; height:200px;
+      background: radial-gradient(circle at 30% 30%, rgba(46,230,166,.14), transparent 70%);
+      transform: rotate(10deg);
+      pointer-events:none;
+    }
+    .caseTop{ display:flex; align-items:center; justify-content:space-between; gap:10px; }
+    .caseIcon{
+      width:40px; height:40px; border-radius: 14px;
+      display:grid; place-items:center;
+      border:1px solid rgba(255,255,255,.12);
+      background: linear-gradient(135deg, rgba(124,92,255,.22), rgba(46,230,166,.12));
+      box-shadow: 0 14px 30px rgba(0,0,0,.25);
+      font-size:18px;
+    }
+    .case h4{ margin:10px 0 6px; font-size:13.5px; }
+    .case p{ margin:0; color:rgba(255,255,255,.70); font-size:13px; line-height:1.45; }
+    .badge{
+      font-size:11px;
+      padding:5px 9px;
+      border-radius: 999px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.04);
+      color:rgba(255,255,255,.75);
+    }
+
+    /* Stepper */
+    .stepper{ display:flex; gap:10px; flex-wrap:wrap; margin:12px 0 10px; }
+    .step{
+      flex:1 1 160px;
+      padding:12px;
+      border-radius: 18px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(10,12,20,.28);
+      cursor:pointer;
+      transition: transform .15s ease, background .15s ease, border-color .15s ease;
+      position: relative;
+      overflow:hidden;
+      min-height: 88px;
+    }
+    .step:hover{ transform: translateY(-2px); background: rgba(255,255,255,.06); }
+    .step.active{
+      border-color: rgba(124,92,255,.38);
+      background: linear-gradient(135deg, rgba(124,92,255,.20), rgba(46,230,166,.08));
+    }
+    .step strong{ display:block; font-size:14px; margin-bottom:2px; }
+    .step span{ display:block; color:rgba(255,255,255,.66); font-size:12.5px; line-height:1.35; }
+    .fileTag{
+      position:absolute; right:10px; top:10px;
+      font-size:11px; padding:6px 8px;
+      border-radius: 999px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.04);
+      color:rgba(255,255,255,.75);
+    }
+
+    .progress{ display:flex; align-items:center; gap:10px; margin:10px 0 12px; }
+    .bar{
+      height:10px; flex:1;
+      border-radius:999px;
+      background: rgba(255,255,255,.08);
+      border:1px solid rgba(255,255,255,.08);
+      overflow:hidden;
+    }
+    .fill{
+      height:100%;
+      width:33%;
+      background: linear-gradient(90deg, rgba(124,92,255,.95), rgba(46,230,166,.75));
+      border-radius:999px;
+      transition: width .35s ease;
+    }
+    .pct{ font-size:12px; color:rgba(255,255,255,.75); min-width:44px; text-align:right; }
+
+    .mediaArea{ margin-top: 10px; display:grid; grid-template-columns: 1fr; gap:12px; }
+    .mediaBox{
+      border:1px solid rgba(255,255,255,.10);
+      border-radius: 18px;
+      background: rgba(10,12,20,.30);
+      padding:12px;
+      animation: pop .35s ease;
+    }
+    @keyframes pop{
+      from{ transform: translateY(6px); opacity:.35; }
+      to{ transform: translateY(0); opacity:1; }
+    }
+    .mediaBox h3{ margin:0 0 8px; font-size:13.5px; }
+    .mediaBox p{ margin:0 0 10px; color:rgba(255,255,255,.70); font-size:13px; line-height:1.45; }
+
+    audio, video{ width:100%; border-radius: 14px; }
+    video{ background:black; border:1px solid rgba(255,255,255,.08); }
+
+    /* Resources */
+    .resList{ display:grid; grid-template-columns: repeat(2, 1fr); gap:10px; }
+    @media(max-width:980px){ .resList{ grid-template-columns: 1fr; } }
+    .res{
+      border:1px solid rgba(255,255,255,.10);
+      border-radius: 18px;
+      background: rgba(10,12,20,.28);
+      padding:12px;
+    }
+    .res b{ display:block; font-size:13.5px; margin-bottom:4px; }
+    .res p{ margin:0 0 8px; color:rgba(255,255,255,.70); font-size:13px; line-height:1.45; }
+    .res a{ font-size:13px; }
+
+    /* Q&A */
+    .qa{ position: sticky; top: 92px; }
+    @media(max-width:980px){ .qa{ position: static; } }
+
+    .qaRow{ display:flex; gap:10px; flex-wrap:wrap; margin:10px 0 12px; }
+    .qChip{
+      cursor:pointer;
+      font-size:12.5px;
+      padding:8px 10px;
+      border-radius: 999px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.04);
+      color:rgba(255,255,255,.82);
+      user-select:none;
+    }
+    .qChip:hover{ background: rgba(255,255,255,.07); }
+
+    .inputRow{ display:flex; gap:10px; align-items:center; margin-top:10px; }
+    .inputRow input{
+      width:100%;
+      padding:12px 12px;
+      border-radius: 14px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(10,12,20,.35);
+      color:rgba(255,255,255,.90);
+      outline:none;
+      font-size:13.5px;
+    }
+    .inputRow button{
+      padding:12px 14px;
+      border-radius: 14px;
+      border:1px solid rgba(124,92,255,.35);
+      background: linear-gradient(135deg, rgba(124,92,255,.70), rgba(46,230,166,.20));
+      color:rgba(255,255,255,.95);
+      cursor:pointer;
+      font-weight:650;
+    }
+    .answer{
+      margin-top:12px;
+      padding:12px;
+      border-radius: 18px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(10,12,20,.30);
+      color:rgba(255,255,255,.80);
+      font-size:13.2px;
+      line-height:1.55;
+      min-height: 78px;
+    }
+
+    /* Footer */
+    .footer{
+      margin-top:16px;
+      padding:12px 14px;
+      border:1px solid rgba(255,255,255,.10);
+      border-radius: 18px;
+      background: rgba(255,255,255,.03);
+      color:rgba(255,255,255,.62);
+      font-size:12.5px;
+      display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap;
+    }
+
+    /* Toast */
+    .toast{
+      position: fixed; left: 50%; bottom: 22px;
+      transform: translateX(-50%);
+      padding:10px 12px;
+      border-radius: 999px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(10,12,20,.70);
+      color:rgba(255,255,255,.88);
+      font-size:13px;
+      opacity:0;
+      pointer-events:none;
+      transition: opacity .18s ease, transform .18s ease;
+      z-index:50;
+      backdrop-filter: blur(10px);
+    }
+    .toast.show{ opacity:1; transform: translateX(-50%) translateY(-2px); }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+            <path d="M7 7h10v10H7V7Z" stroke="rgba(255,255,255,.92)" stroke-width="1.6" />
+            <path d="M4 12h3M17 12h3M12 4v3M12 17v3" stroke="rgba(255,255,255,.72)" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <h1>AI Productivity <small>HR Admin Leadership</small></h1>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <a href="#intro">Intro</a>
+        <a href="#usecases">Use cases</a>
+        <a href="#process">Media demo</a>
+        <a href="#resources">Resources</a>
+      </nav>
+
+      <div class="actions">
+        <span class="pill">Interactive + animated</span>
+        <button class="btn" id="btnFocus">Focus mode</button>
+        <button class="btn primary" id="btnStart">Start tour</button>
+      </div>
+    </header>
+
+    <main class="grid">
+      <!-- LEFT: MAIN CONTENT -->
+      <div class="card" id="intro">
+        <div class="cardInner">
+          <p class="kicker"><span class="dot"></span> Audience: HR admin/operations leadership • goal: clarity, speed, lower stress</p>
+
+          <h2 class="heroTitle">
+            How AI helps you work <span class="accent">smarter</span><br/>with less stress.
+          </h2>
+
+          <p class="lead">
+            This landing page is built for HR administration leaders who handle a high volume of requests, policies,
+            onboarding tasks, and coordination. The focus is practical: use AI to reduce repetitive work, clarify next steps,
+            and lower mental load—without losing human accountability.
+          </p>
+
+          <div class="chips">
+            <div class="chip"><div>🧩 <b>Less mental load</b><span>summaries + structure</span></div></div>
+            <div class="chip"><div>⚡ <b>Faster workflow</b><span>automation + drafts</span></div></div>
+            <div class="chip"><div>🧘 <b>Lower stress</b><span>clear next actions</span></div></div>
+          </div>
+
+          <!-- Animated visual -->
+          <div class="heroViz" aria-label="Animated AI workflow visualization">
+            <div class="vizLine"></div>
+
+            <div class="vizCards">
+              <div class="vizCard c1">
+                <div class="vIcon">📥</div>
+                <div>
+                  <b>Inputs</b>
+                  <div class="vSub">requests, docs, emails</div>
+                </div>
+              </div>
+
+              <div class="vizCard c2">
+                <div class="vIcon">🧠</div>
+                <div>
+                  <b>AI assistant</b>
+                  <div class="vSub">summarize → draft → structure</div>
+                </div>
+              </div>
+
+              <div class="vizCard c3">
+                <div class="vIcon">✅</div>
+                <div>
+                  <b>Clear next steps</b>
+                  <div class="vSub">owner + deadline + “done”</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="vizGlow"></div>
+          </div>
+
+          <!-- USE CASES -->
+          <section id="usecases">
+            <h3 class="secTitle">Practical use cases for HR administration leadership</h3>
+            <p class="secSub">Realistic ways to reduce workload and stress (not “just a tech demo”).</p>
+
+            <div class="cases">
+              <div class="case">
+                <div class="caseTop">
+                  <div class="caseIcon">📄</div>
+                  <span class="badge">Workflows</span>
+                </div>
+                <h4>Documents (policies, SOPs, onboarding)</h4>
+                <p>Draft first versions, standardize tone, create checklists, and summarize changes so teams don’t start from zero.</p>
+              </div>
+
+              <div class="case">
+                <div class="caseTop">
+                  <div class="caseIcon">🧭</div>
+                  <span class="badge">Clarity</span>
+                </div>
+                <h4>Process clarity (less chaos)</h4>
+                <p>Turn messy notes into steps: owner, deadline, risks, and a “definition of done”. Fewer unclear handoffs.</p>
+              </div>
+
+              <div class="case">
+                <div class="caseTop">
+                  <div class="caseIcon">✉️</div>
+                  <span class="badge">Templates</span>
+                </div>
+                <h4>Communication templates</h4>
+                <p>Create consistent email/Slack templates: policy updates, follow-ups, meeting recaps, and FAQ responses.</p>
+              </div>
+
+              <div class="case">
+                <div class="caseTop">
+                  <div class="caseIcon">🔎</div>
+                  <span class="badge">Decisions</span>
+                </div>
+                <h4>Faster decision support</h4>
+                <p>Summarize long content into 5 bullets + suggested next actions, with clear assumptions and risks.</p>
+              </div>
+
+              <div class="case">
+                <div class="caseTop">
+                  <div class="caseIcon">🧠</div>
+                  <span class="badge">Anti-overwhelm</span>
+                </div>
+                <h4>Anti-overwhelm habits</h4>
+                <p>Ask for “3 steps only”, “one best option”, or “a checklist” to avoid endless iteration and overload.</p>
+              </div>
+
+              <div class="case">
+                <div class="caseTop">
+                  <div class="caseIcon">🛡️</div>
+                  <span class="badge">Governance</span>
+                </div>
+                <h4>Risk & ethics baseline</h4>
+                <p>Keep sensitive data out of prompts, verify outputs, and keep humans accountable for final decisions.</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- MEDIA DEMO -->
+          <section id="process">
+            <h3 class="secTitle">Media demo (avatar-based introduction)</h3>
+            <p class="secSub">
+              Use the stepper to view the project assets in order:
+              <b>image → audio → video</b>. This supports the theme and demonstrates the workflow.
+            </p>
+
+            <div class="stepper" id="stepper">
+              <div class="step active" data-step="1">
+                <span class="fileTag">avatar.png</span>
+                <strong>1) AI Image</strong>
+                <span>Professional avatar for leadership context.</span>
+              </div>
+              <div class="step" data-step="2">
+                <span class="fileTag">avatar-audio.mp3</span>
+                <strong>2) ElevenLabs Audio</strong>
+                <span>Short voiceover about productivity + stress.</span>
+              </div>
+              <div class="step" data-step="3">
+                <span class="fileTag">avatar-video.mp4</span>
+                <strong>3) HeyGen Video</strong>
+                <span>Talking avatar video (with subtitles if exported).</span>
+              </div>
+            </div>
+
+            <div class="progress">
+              <div class="bar"><div class="fill" id="fill"></div></div>
+              <div class="pct" id="pct">33%</div>
+            </div>
+
+            <div class="mediaArea" id="mediaArea">
+              <div class="mediaBox" data-only="1">
+                <h3>Avatar image</h3>
+                <p>A calm, confident “guide” style suited for HR operations and leadership audiences.</p>
+                <img class="avatarImg" src="avatar.png" alt="AI Avatar" />
+              </div>
+
+              <div class="mediaBox" data-only="2" style="display:none;">
+                <h3>ElevenLabs audio (mp3)</h3>
+                <p>Concise voiceover works best for professional audiences.</p>
+                <audio controls>
+                  <source src="avatar-audio.mp3" type="audio/mpeg" />
+                </audio>
+              </div>
+
+              <div class="mediaBox" data-only="3" style="display:none;">
+                <h3>HeyGen video (mp4)</h3>
+                <p>Talking avatar delivering the introduction. (If subtitles are burned into the export, they will appear here.)</p>
+                <video controls>
+                  <source src="avatar-video.mp4" type="video/mp4" />
+                </video>
+              </div>
+            </div>
+          </section>
+
+          <!-- RESOURCES -->
+          <section id="resources">
+            <h3 class="secTitle">Resources (credible + practical)</h3>
+            <p class="secSub">References that HR leaders can actually use: governance, habits, templates.</p>
+
+            <div class="resList">
+              <div class="res">
+                <b>1) Responsible AI governance (framework)</b>
+                <p>Useful principles: privacy, human-in-the-loop, verification, risk management.</p>
+                <a href="https://www.nist.gov/itl/ai-risk-management-framework" target="_blank" rel="noopener">NIST AI Risk Management Framework</a>
+              </div>
+
+              <div class="res">
+                <b>2) Time management fundamentals</b>
+                <p>Practical guidance: planning, prioritization, focus, and reducing context switching.</p>
+                <a href="https://www.atlassian.com/time-management" target="_blank" rel="noopener">Atlassian time management resources</a>
+              </div>
+
+              <div class="res">
+                <b>3) HR resources & templates</b>
+                <p>Articles and materials for HR ops, onboarding, policies, and communication.</p>
+                <a href="https://www.shrm.org/" target="_blank" rel="noopener">SHRM (HR resources)</a>
+              </div>
+
+              <div class="res">
+                <b>4) Prompting patterns (reduce overwhelm)</b>
+                <p>Short outputs, clear constraints, checklists, and verification habits.</p>
+                <a href="https://www.promptingguide.ai/" target="_blank" rel="noopener">Prompt Engineering Guide</a>
+              </div>
+            </div>
+          </section>
+
+          <div class="footer">
+            <div>Built with HTML + CSS + JavaScript • Interactive + animated</div>
+            <div>Files: <b>avatar.png</b> • <b>avatar-audio.mp3</b> • <b>avatar-video.mp4</b></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: Q&A -->
+      <aside class="card qa" id="qa">
+        <div class="cardInner">
+          <h3 class="secTitle">Quick Q&A (HR admin focus)</h3>
+          <p class="secSub">
+            Ask about AI productivity + stress reduction for HR administration leadership.
+            Off-topic questions are rejected (no API calls, local logic only).
+          </p>
+
+          <div class="qaRow">
+            <div class="qChip" data-q="Give me 3 AI use cases to reduce HR admin stress.">3 stress reducers</div>
+            <div class="qChip" data-q="How can AI help standardize policies and SOPs?">Policies & SOPs</div>
+            <div class="qChip" data-q="What are safe AI habits to avoid overwhelm?">Safe habits</div>
+          </div>
+
+          <div class="inputRow">
+            <input id="q" placeholder="Type a question (HR admin / productivity / stress)…" />
+            <button id="ask">Ask</button>
+          </div>
+
+          <div class="answer" id="a">
+            Tip: click the step cards (Image / Audio / Video) and try “Start tour”.
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <div class="toast" id="toast"></div>
+  </div>
+
+  <script>
+    // Toast
+    const toast = document.getElementById("toast");
+    function showToast(msg){
+      toast.textContent = msg;
+      toast.classList.add("show");
+      setTimeout(()=>toast.classList.remove("show"), 1200);
+    }
+
+    // Focus mode
+    const focusBtn = document.getElementById("btnFocus");
+    let focused = false;
+    focusBtn.addEventListener("click", ()=>{
+      focused = !focused;
+      document.getElementById("qa").style.display = focused ? "none" : "block";
+      focusBtn.textContent = focused ? "Exit focus" : "Focus mode";
+      showToast(focused ? "Focus on content" : "Focus off");
+    });
+
+    // Stepper (media switch)
+    const steps = document.querySelectorAll(".step");
+    const boxes = document.querySelectorAll(".mediaBox");
+    const fill = document.getElementById("fill");
+    const pct = document.getElementById("pct");
+
+    function setStep(n){
+      steps.forEach(s => s.classList.toggle("active", s.dataset.step === String(n)));
+      boxes.forEach(b => b.style.display = (b.dataset.only === String(n)) ? "block" : "none");
+      const percent = n===1 ? 33 : n===2 ? 66 : 100;
+      fill.style.width = percent + "%";
+      pct.textContent = percent + "%";
+      showToast(n===1 ? "Step 1: Image" : n===2 ? "Step 2: Audio" : "Step 3: Video");
+    }
+
+    document.getElementById("stepper").addEventListener("click", (e)=>{
+      const el = e.target.closest(".step");
+      if(!el) return;
+      setStep(Number(el.dataset.step));
+    });
+
+    // Tour
+    document.getElementById("btnStart").addEventListener("click", ()=>{
+      let n = 1;
+      setStep(n);
+      showToast("Tour started");
+      const t = setInterval(()=>{
+        n++;
+        if(n>3){ clearInterval(t); showToast("Tour finished"); return; }
+        setStep(n);
+      }, 1600);
+    });
+
+    // Q&A (on-topic filter, no API key)
+    const qInput = document.getElementById("q");
+    const aBox = document.getElementById("a");
+
+    const onTopic = (text) => {
+      const t = text.toLowerCase();
+      const keywords = [
+        "ai","artificial intelligence","productivity","stress","workflow","focus","task","time",
+        "automation","overwhelm","planning","prioritize","hr","onboarding","policy","sop","documents","templates"
+      ];
+      return keywords.some(k => t.includes(k));
+    };
+
+    function answer(q){
+      const t = (q || "").trim();
+      if(!t){ aBox.textContent = "Type a question first."; return; }
+      if(!onTopic(t)){
+        aBox.textContent = "Off-topic ❌ Ask about AI productivity & stress reduction (HR admin leadership).";
+        return;
+      }
+      const tl = t.toLowerCase();
+
+      if(tl.includes("policy") || tl.includes("sop")){
+        aBox.innerHTML = `
+          <b>Policies & SOPs (safe AI workflow):</b><br/>
+          1) Share a NON-sensitive outline + tone + audience.<br/>
+          2) Ask for: v1 draft + checklist + edge cases + FAQ.<br/>
+          3) Add a “definition of done” + version rules.<br/>
+          4) Human review + HR/legal approval.<br/>
+          <small>Tip: ask for “1 page max + bullet actions” to reduce overload.</small>
+        `;
+        return;
+      }
+
+      if(tl.includes("safe") || tl.includes("overwhelm")){
+        aBox.innerHTML = `
+          <b>Safe AI habits (anti-overwhelm):</b><br/>
+          • Ask for 3 steps only.<br/>
+          • Use constraints (length, tone, audience, format).<br/>
+          • Keep sensitive personal data out of prompts.<br/>
+          • Verify before sending externally.<br/>
+          <small>Small prompts → faster progress → less stress.</small>
+        `;
+        return;
+      }
+
+      if(tl.includes("stress")){
+        aBox.innerHTML = `
+          <b>3 AI use cases to reduce HR admin stress:</b><br/>
+          1) Summarize requests → next actions (owner + deadline).<br/>
+          2) Draft consistent replies + policy messages (templates).<br/>
+          3) Turn meetings into action lists + follow-ups.<br/>
+          <small>Main effect: less context switching + clearer priorities.</small>
+        `;
+        return;
+      }
+
+      aBox.innerHTML = `
+        <b>On-topic answer:</b><br/>
+        AI boosts productivity by structuring tasks, summarizing information, generating drafts, and automating repetitive actions.
+        That reduces stress by lowering mental load and making next steps clearer.
+        <small>Try: “Create a 5-step workflow for today’s HR admin tasks with time blocks.”</small>
+      `;
+    }
+
+    document.getElementById("ask").addEventListener("click", ()=>answer(qInput.value));
+    qInput.addEventListener("keydown", (e)=>{ if(e.key==="Enter") answer(qInput.value); });
+
+    document.querySelectorAll(".qChip").forEach(ch=>{
+      ch.addEventListener("click", ()=>{
+        qInput.value = ch.dataset.q;
+        answer(qInput.value);
+      });
+    });
+
+    // Init
+    setStep(1);
+  </script>
+</body>
+</html>
